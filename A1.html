@@ -1,0 +1,104 @@
+<html>
+
+<head>
+    <title>My GameStop</title>
+
+    <style>
+        body {
+            background: #ffafaf;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 { color: #333; }
+
+        button {
+            background: #eaff4d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 20px;
+        }
+        button:hover {
+            background: #d4ff00;
+        }
+
+        div {
+            border: 2px solid #333;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            width: 300px;
+            margin-top: 20px;
+        }
+        </style>
+       </head>
+       <h1>Welcome to My profile</h1> 
+       <button onclick="showProfile()">Show Profile</button>
+       <div>Name: <span id
+        >"name"</span></div>
+        <div>Score: <span id="score"></span></div>
+        <div>Top Score: <span id="record"></span></div>
+        <div>Rank:<span id="rank"></span></div>
+        <div>Greeting:<span id="greeting"></span></div>
+        <div>Stars:<span id="stars"></span></div>
+        <div>Bonus Level:<span id="bonus"></span></div>
+        <div>Clan Name:<span id="clan"></span></div>
+
+        <script>
+            function showProfile() {
+                
+                let name = "The Warrior";
+                let score = 1500;
+                let record = 2000;
+                let greeting = "Welcome, The Warrior!";
+                let stars = 5;
+                let bonus = null;
+                let clan = null;
+
+                let isTopScorer = score == record;
+
+                let rank;
+                if (score >= 2000) {
+                    rank = "S";
+                } else if (score >= 1500) {
+                    rank = "A";
+                } else if (score >= 1000) {
+                    rank = "B";
+                } else {
+                    rank = "C";
+                }
+
+                let hour = new Date().getHours();
+                if (hour < 12) {
+                    greeting = "Good morning, " + name + "!";
+                } else if (hour < 16) {
+                    greeting = "Good afternoon, " + name + "!";
+                } else {
+                    greeting = "Good evening, " + name + "!";
+                }
+
+                let star = "";
+                let count = 0;
+                while (count < 5) {
+                    stars = stars + "* ";
+                    count = count + 1;
+                }
+
+                document.getElementById("name").innerText = name;
+                document.getElementById("score").innerText = score;
+                document.getElementById("record").innerText = record;
+                document.getElementById("rank").innerText = rank;
+                document.getElementById("greeting").innerText = greeting;
+                document.getElementById("stars").innerText = stars;
+                document.getElementById("bonus").innerText = bonus; 
+                document.getElementById("clan").innerText = clan;
+
+            }
+        </script>
+
+  </body>
+ </html>
